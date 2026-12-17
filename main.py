@@ -18,6 +18,8 @@ def build_line() -> str:
         raise ValueError("exactly three words must precede the parenthesis")
     if "\n" in line or not line.strip():
         raise ValueError("line must be one non-empty line")
+    if line != line.strip() or "  " in line or "\t" in line:
+        raise ValueError("line must not contain stray whitespace")
     return line
 
 
